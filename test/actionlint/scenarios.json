@@ -1,0 +1,10 @@
+{
+    "pinned": {
+        "image": "debian:latest",
+        "features": {
+            "actionlint": {
+                "version": "1.7.11"
+            }
+        }
+    }
+}

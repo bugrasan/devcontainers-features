@@ -1,0 +1,10 @@
+{
+    "pinned": {
+        "image": "debian:latest",
+        "features": {
+            "scc": {
+                "version": "v3.5.0"
+            }
+        }
+    }
+}

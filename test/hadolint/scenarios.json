@@ -1,0 +1,10 @@
+{
+    "pinned_per_file_checksum": {
+        "image": "debian:latest",
+        "features": {
+            "hadolint": {
+                "version": "2.14.0"
+            }
+        }
+    }
+}
