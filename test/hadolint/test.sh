@@ -17,8 +17,8 @@ check "hadolint --version" bash -c "hadolint --version"
 check "hadolint reports DL3006" bash -c '
     dir="$(mktemp -d)"
     printf "FROM debian\n" > "${dir}/Dockerfile"
-    ! hadolint "${dir}/Dockerfile" > "${dir}/out.txt"
-    grep -q "DL3006" "${dir}/out.txt"
+    ! hadolint "${dir}/Dockerfile" > "${dir}/out.txt" \
+        && grep -q "DL3006" "${dir}/out.txt"
 '
 
 # A pinned base image with nothing else to flag passes.

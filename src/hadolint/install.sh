@@ -23,9 +23,9 @@ apt_install() {
     apt-get -y install --no-install-recommends "$@"
 }
 
-# curl with retries on any error; -f fails the build on HTTP errors.
+# curl with retries on transient errors; -f fails the build on HTTP errors.
 fetch() {
-    curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$@"
+    curl -fsSL --retry 3 --retry-delay 2 "$@"
 }
 
 # Print the sha256 that a checksums file lists for one file name. Accepts
@@ -71,8 +71,10 @@ fi
 
 # Since 2.15.0 one checksums.sha256 covers all assets; before that each asset
 # had its own <asset>.sha256. Try the current layout first.
-if ! fetch -o "${tmpdir}/checksums" "${BASE_URL}/checksums.sha256" 2>/dev/null; then
-    fetch -o "${tmpdir}/checksums" "${BASE_URL}/${ASSET}.sha256"
+if ! fetch -o "${tmpdir}/checksums" "${BASE_URL}/checksums.sha256" 2>/dev/null \
+    && ! fetch -o "${tmpdir}/checksums" "${BASE_URL}/${ASSET}.sha256"; then
+    echo "ERROR: no checksum asset found for ${ASSET} (tried checksums.sha256 and ${ASSET}.sha256)."
+    exit 1
 fi
 
 # Verify the binary before installing it.

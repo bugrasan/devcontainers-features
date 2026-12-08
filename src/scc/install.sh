@@ -23,9 +23,9 @@ apt_install() {
     apt-get -y install --no-install-recommends "$@"
 }
 
-# curl with retries on any error; -f fails the build on HTTP errors.
+# curl with retries on transient errors; -f fails the build on HTTP errors.
 fetch() {
-    curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$@"
+    curl -fsSL --retry 3 --retry-delay 2 "$@"
 }
 
 # Print the sha256 that a checksums file lists for one file name. Accepts

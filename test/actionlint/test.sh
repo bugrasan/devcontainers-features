@@ -38,8 +38,8 @@ jobs:
     steps:
       - run: echo ${{ nope.value }}
 YML
-    ! actionlint "${dir}/bad.yml" > "${dir}/out.txt"
-    grep -q "undefined variable" "${dir}/out.txt"
+    ! actionlint "${dir}/bad.yml" > "${dir}/out.txt" \
+        && grep -q "undefined variable" "${dir}/out.txt"
 '
 
 reportResults
