@@ -1,0 +1,30 @@
+{
+    // https://containers.dev/implementors/features/
+    "name": "actionlint",
+    "id": "actionlint",
+    "version": "1.0.0",
+    "description": "Installs actionlint, a static checker for GitHub Actions workflow files, from its official GitHub release. The archive is checked against upstream's checksums file.",
+    "documentationURL": "https://github.com/rhysd/actionlint",
+    "keywords": ["actionlint", "github-actions", "workflow", "linter", "ci"],
+    "options": {
+        "version": {
+            "type": "string",
+            "default": "latest",
+            "proposals": [
+                "latest",
+                "1.7.11",
+            ],
+            "description": "actionlint release to install: 'latest' (resolved at build time) or an exact version like '1.7.11' (a leading 'v' is accepted too). See https://github.com/rhysd/actionlint/releases."
+        },
+    },
+    // No functional dependency: the release asset is a static binary.
+    // installsAfter only orders the build cache: this Feature tracks the
+    // latest release by default and changes more often than the Features
+    // below, so installing it last keeps their layers cache-hit.
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/common-utils",
+        "ghcr.io/devcontainers/features/github-cli",
+        "ghcr.io/devcontainers/features/node",
+        "ghcr.io/devcontainers/features/python",
+    ],
+}

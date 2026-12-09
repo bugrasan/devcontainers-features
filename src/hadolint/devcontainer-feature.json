@@ -1,0 +1,30 @@
+{
+    // https://containers.dev/implementors/features/
+    "name": "hadolint",
+    "id": "hadolint",
+    "version": "1.0.0",
+    "description": "Installs hadolint, a Dockerfile linter, as upstream's statically linked binary from its official GitHub release (no Haskell toolchain). The binary is checked against upstream's sha256 checksums.",
+    "documentationURL": "https://github.com/hadolint/hadolint",
+    "keywords": ["hadolint", "dockerfile", "linter", "docker", "containerfile"],
+    "options": {
+        "version": {
+            "type": "string",
+            "default": "latest",
+            "proposals": [
+                "latest",
+                "2.14.0",
+            ],
+            "description": "hadolint release to install: 'latest' (resolved at build time) or an exact version like '2.14.0' (a leading 'v' is accepted too). Supports 2.13.0 and later. See https://github.com/hadolint/hadolint/releases."
+        },
+    },
+    // No functional dependency: the release asset is a static binary.
+    // installsAfter only orders the build cache: this Feature tracks the
+    // latest release by default and changes more often than the Features
+    // below, so installing it last keeps their layers cache-hit.
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/common-utils",
+        "ghcr.io/devcontainers/features/github-cli",
+        "ghcr.io/devcontainers/features/node",
+        "ghcr.io/devcontainers/features/python",
+    ],
+}

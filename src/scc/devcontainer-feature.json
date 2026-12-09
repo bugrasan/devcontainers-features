@@ -1,0 +1,30 @@
+{
+    // https://containers.dev/implementors/features/
+    "name": "scc",
+    "id": "scc",
+    "version": "1.0.0",
+    "description": "Installs scc (Sloc, Cloc and Code), a fast code counter with complexity estimates, from its official GitHub release. The archive is checked against upstream's checksums.txt.",
+    "documentationURL": "https://github.com/boyter/scc",
+    "keywords": ["scc", "sloc", "cloc", "code-counter", "complexity", "cli"],
+    "options": {
+        "version": {
+            "type": "string",
+            "default": "latest",
+            "proposals": [
+                "latest",
+                "3.5.0",
+            ],
+            "description": "scc release to install: 'latest' (resolved at build time) or an exact version like '3.5.0' (a leading 'v' is accepted too). See https://github.com/boyter/scc/releases."
+        },
+    },
+    // No functional dependency: the release asset is a static binary.
+    // installsAfter only orders the build cache: this Feature tracks the
+    // latest release by default and changes more often than the Features
+    // below, so installing it last keeps their layers cache-hit.
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/common-utils",
+        "ghcr.io/devcontainers/features/github-cli",
+        "ghcr.io/devcontainers/features/node",
+        "ghcr.io/devcontainers/features/python",
+    ],
+}

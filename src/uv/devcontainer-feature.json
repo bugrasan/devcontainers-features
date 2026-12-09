@@ -1,0 +1,26 @@
+{
+    // https://containers.dev/implementors/features/
+    "name": "uv",
+    "id": "uv",
+    "version": "1.0.0",
+    "description": "Installs uv, the Python package and project manager, with upstream's official installer, for the remote user only (~/.local/bin). Needs a non-root remote user and ~/.local/bin on PATH.",
+    "documentationURL": "https://docs.astral.sh/uv/",
+    "keywords": ["uv", "uvx", "python", "astral", "package-manager"],
+    "options": {
+        "version": {
+            "type": "string",
+            "default": "latest",
+            "proposals": [
+                "latest",
+                "0.9.0",
+            ],
+            "description": "uv release to install: 'latest' or an exact version like '0.9.0' (a leading 'v' is accepted too). See https://github.com/astral-sh/uv/releases."
+        },
+    },
+    // uv works without Python, but the uv tools Features that need both
+    // install after this one, so Python comes first.
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/common-utils",
+        "ghcr.io/devcontainers/features/python",
+    ],
+}
