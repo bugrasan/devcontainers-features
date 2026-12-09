@@ -2,7 +2,7 @@
     // https://containers.dev/implementors/features/
     "name": "speckit",
     "id": "speckit",
-    "version": "1.0.3",
+    "version": "1.0.2",
     "description": "Installs GitHub Spec Kit's 'specify' CLI (Spec-Driven Development) via uv. Requires Python 3.11+ and uv to already be present.",
     "documentationURL": "https://github.com/github/spec-kit",
     "keywords": ["speckit", "spec-kit", "specify", "spec-driven-development", "sdd", "ai"],
@@ -23,18 +23,19 @@
     // "postStartCommand": "[ -f /etc/devcontainer-speckit/auto-update ] && PATH=\"$HOME/.local/bin:$PATH\" specify self upgrade || true",
     //
     // uv + Python 3.11+ are hard prerequisites, but they are provided elsewhere (the
-    // uv Feature from this repo installs uv; the python Feature / OS provides Python),
-    // so they are intentionally NOT auto-installed here. installsAfter is ordering-only:
+    // base-image Dockerfile installs uv; the python Feature / OS provides Python), so
+    // they are intentionally NOT auto-installed here. installsAfter is ordering-only:
     // when these Features are present, install speckit AFTER them. Because speckit
     // tracks a fast-moving upstream, installing it last keeps Docker's sequential
     // cache prefix warm for the slower-changing Features.
     //
-    // Not `dependsOn` the uv Feature: it refuses a root remote user, so a
-    // dependency would break speckit on root images that already ship uv.
+    // FIXME: switch to `dependsOn` once uv is extracted into its own Dev Container
+    // Feature (today uv comes from the base-image Dockerfile, not a Feature). Then this
+    // Feature can declare python + uv as real dependencies and be fully self-contained
+    // / reusable standalone.
     "installsAfter": [
         "ghcr.io/devcontainers/features/common-utils",
         "ghcr.io/devcontainers/features/python",
-        "ghcr.io/bugrasan/devcontainers-features/uv",
         "ghcr.io/devcontainers/features/node",
         "ghcr.io/devcontainers/features/github-cli",
         "ghcr.io/devcontainers/features/copilot-cli",

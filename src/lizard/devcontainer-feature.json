@@ -17,10 +17,9 @@
             "description": "lizard release to install from PyPI: 'latest' or an exact version like '1.17.31' (a leading 'v' is accepted too). See https://pypi.org/project/lizard/."
         },
     },
-    // Ordering only: lizard needs Python and uv from these Features.
+    // Ordering only: lizard needs Python and uv from earlier Features.
     "installsAfter": [
         "ghcr.io/devcontainers/features/common-utils",
         "ghcr.io/devcontainers/features/python",
-        "ghcr.io/bugrasan/devcontainers-features/uv",
     ],
 }
