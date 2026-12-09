@@ -42,6 +42,10 @@ chmod 644 "${tmpdir}/install.sh"
 
 # Run it as the remote user: uv lands in ~/.local/bin. UV_NO_MODIFY_PATH=1
 # keeps the installer out of the shell rc files.
-su "${TARGET_USER}" -c "env UV_NO_MODIFY_PATH=1 sh '${tmpdir}/install.sh'"
+# UV_INSTALL_DIR pins the target, so XDG_* settings in the build env can't
+# move it. Both variables apply to this command only.
+su "${TARGET_USER}" -c "env UV_NO_MODIFY_PATH=1 UV_INSTALL_DIR=\"\${HOME}/.local/bin\" sh '${tmpdir}/install.sh'"
 
-echo "Done! $(su "${TARGET_USER}" -c '"${HOME}/.local/bin/uv" --version') installed for '${TARGET_USER}'."
+# Fail the build when uv did not land in ~/.local/bin.
+su "${TARGET_USER}" -c '"${HOME}/.local/bin/uv" --version'
+echo "Done! uv installed for '${TARGET_USER}'."

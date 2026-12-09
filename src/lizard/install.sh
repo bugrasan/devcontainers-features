@@ -28,4 +28,8 @@ fi
 
 su "${TARGET_USER}" -c "export PATH='${USER_PATH}'; uv tool install '${PACKAGE}' && uv cache clean"
 
-echo "Done! lizard $(su "${TARGET_USER}" -c "export PATH='${USER_PATH}'; lizard --version") installed for '${TARGET_USER}'."
+# Fail the build when lizard is missing from uv's tool bin directory
+# (~/.local/bin unless uv's settings say otherwise).
+TOOL_BIN="$(su "${TARGET_USER}" -c "export PATH='${USER_PATH}'; uv tool dir --bin")"
+su "${TARGET_USER}" -c "'${TOOL_BIN}/lizard' --version"
+echo "Done! lizard installed for '${TARGET_USER}' in '${TOOL_BIN}'."
