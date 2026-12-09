@@ -1,0 +1,26 @@
+{
+    "with_uv_python": {
+        "image": "ghcr.io/astral-sh/uv:python3.13-bookworm",
+        "features": {
+            "lizard": {}
+        }
+    },
+    "with_uv_feature": {
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
+        "remoteUser": "vscode",
+        "features": {
+            "ghcr.io/devcontainers/features/python:1": {
+                "version": "os-provided"
+            },
+            "uv": {},
+            "lizard": {
+                "version": "1.17.31"
+            }
+        },
+        "overrideFeatureInstallOrder": [
+            "ghcr.io/devcontainers/features/python",
+            "uv",
+            "lizard"
+        ]
+    }
+}

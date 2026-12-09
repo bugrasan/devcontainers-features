@@ -12,6 +12,8 @@ currently this repo contains the folling devcontainer features:
 - 'scc', see [scc](https://github.com/boyter/scc)
 - 'hadolint', see [hadolint](https://github.com/hadolint/hadolint)
 - 'actionlint', see [actionlint](https://github.com/rhysd/actionlint)
+- 'uv', see [uv](https://docs.astral.sh/uv/)
+- 'lizard', see [lizard](https://github.com/terryyin/lizard)
 
 
 ## structurizr-cli
@@ -60,8 +62,9 @@ and enable VS Code's OTel agent telemetry settings - see the
 
 ## speckit
 Installs the `specify` CLI (Spec-Driven Development) via uv. Requires Python
-3.11+ and uv to already be present - add the `python` and a `uv` Feature before
-this one (both are already provided by the `devcontainer-base-ai` image).
+3.11+ and uv to already be present - add the `python` Feature and the `uv`
+Feature below before this one (both are already in the `devcontainer-base-ai`
+image).
 ```json
 "features": {
     "ghcr.io/bugrasan/devcontainers-features/speckit:1": {}
@@ -135,6 +138,27 @@ when present; this Feature installs neither.
 ```json
 "features": {
     "ghcr.io/bugrasan/devcontainers-features/actionlint:1": {}
+}
+```
+
+## uv
+Installs [uv](https://docs.astral.sh/uv/) with upstream's official installer,
+for the remote user only (`~/.local/bin`, which must be on `PATH`). Fails when
+the remote user is root. Install it after the `python` Feature.
+```json
+"features": {
+    "ghcr.io/bugrasan/devcontainers-features/uv:1": {}
+}
+```
+
+## lizard
+Installs [lizard](https://github.com/terryyin/lizard), a code complexity
+analyzer, as a uv tool for the remote user (`~/.local/bin`). Requires Python
+and uv to already be present - add the `python` and `uv` Features before this
+one.
+```json
+"features": {
+    "ghcr.io/bugrasan/devcontainers-features/lizard:1": {}
 }
 ```
 

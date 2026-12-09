@@ -52,6 +52,8 @@ jobs:
           - scc
           - hadolint
           - actionlint
+          - uv
+          - lizard
     steps:
       - uses: actions/checkout@v3
 

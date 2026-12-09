@@ -7,13 +7,15 @@ install its runtime dependencies. Both must already be present:
 - **Python 3.11+** — required by spec-kit.
 
 On the pre-baked `devcontainer-base-ai` image both are already provided (uv from
-the Dockerfile, Python from the `python` Feature). On other images make sure uv
+the `uv` Feature, Python from the `python` Feature). On other images make sure uv
 and Python 3.11+ are on `PATH` first: Python via the `python` Feature, and uv
-via your base image or Dockerfile (there is no first-party uv Feature).
+via this repo's `uv` Feature (`ghcr.io/bugrasan/devcontainers-features/uv`) or
+your base image.
 
 ```json
 "features": {
     "ghcr.io/devcontainers/features/python:1": { "version": "3.12" },
+    "ghcr.io/bugrasan/devcontainers-features/uv:1": {},
     "ghcr.io/bugrasan/devcontainers-features/speckit:1": {}
 }
 ```
@@ -21,9 +23,9 @@ via your base image or Dockerfile (there is no first-party uv Feature).
 The binary is installed under the remote user's `~/.local/bin` and symlinked to
 `/usr/local/bin/specify`, so `specify` is on `PATH` for every shell.
 
-> **FIXME:** once uv is available as its own Dev Container Feature, switch this
-> Feature's `installsAfter` (ordering-only) to `dependsOn` so python + uv are
-> declared as real, auto-installed dependencies.
+Python and uv stay ordering-only (`installsAfter`), not `dependsOn`: the `uv`
+Feature refuses a root remote user, so a dependency would break this Feature on
+root images that already ship uv.
 
 ## Auto-update (opt-in, currently disabled)
 
